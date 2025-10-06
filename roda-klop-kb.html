@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roda KLOP - Kelayakan Pelayanan Kontrasepsi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 900px;
+            width: 100%;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .wheel-container {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        
+        .wheel-section {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .wheel-wrapper {
+            position: relative;
+            width: 350px;
+            height: 350px;
+        }
+        
+        canvas {
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        canvas:hover {
+            transform: scale(1.02);
+        }
+        
+        .center-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-weight: bold;
+            color: #667eea;
+            font-size: 16px;
+            text-align: center;
+            padding: 10px;
+            pointer-events: none;
+        }
+        
+        .info-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .method-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .method-card h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+        
+        .condition-item {
+            background: white;
+            color: #333;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .condition-item h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .cat-1 { background: #10b981; color: white; }
+        .cat-2 { background: #3b82f6; color: white; }
+        .cat-3 { background: #f59e0b; color: white; }
+        .cat-4 { background: #ef4444; color: white; }
+        
+        .condition-item p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .legend {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .legend h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .legend-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+        }
+        
+        .instruction {
+            background: #e0e7ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #4338ca;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .wheel-wrapper {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .center-circle {
+                width: 80px;
+                height: 80px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Roda KLOP - Kelayakan Pelayanan Kontrasepsi</h1>
+            <p>Panduan Memilih Alat Kontrasepsi Berdasarkan Kondisi Kesehatan</p>
+            <p style="font-size: 12px; margin-top: 5px; color: #999;">Diadaptasi dari WHO Medical Eligibility Criteria & BKKBN</p>
+        </div>
+        
+        <div class="instruction">
+            👆 Klik pada roda untuk melihat informasi kelayakan kontrasepsi berdasarkan kondisi kesehatan
+        </div>
+        
+        <div class="wheel-container">
+            <div class="wheel-section">
+                <div class="wheel-wrapper">
+                    <canvas id="wheelCanvas" width="350" height="350"></canvas>
+                    <div class="center-circle">PILIH METODE KB</div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <div id="methodInfo">
+                    <div class="method-card">
+                        <h2>Selamat Datang!</h2>
+                        <div class="condition-item">
+                            <p>Klik salah satu metode kontrasepsi pada roda untuk melihat:</p>
+                            <ul style="margin-top: 10px; margin-left: 20px; line-height: 1.8;">
+                                <li>Kondisi kesehatan yang perlu diperhatikan</li>
+                                <li>Kategori kelayakan penggunaan</li>
+                                <li>Penjelasan yang mudah dipahami</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="legend">
+                    <h3>📋 Kategori Kelayakan (KLOP)</h3>
+                    <div class="legend-item">
+                        <div class="legend-color cat-1"></div>
+                        <div>
+                            <strong>Kategori 1:</strong> Aman digunakan tanpa batasan
+                        </div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color cat-2"></div>
+                        <div>
+                            <strong>Kategori 2:</strong> Umumnya bisa digunakan, keuntungan lebih besar dari risiko
+                        </div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color cat-3"></div>
+                        <div>
+                            <strong>Kategori 3:</strong> Risiko lebih besar, butuh konsultasi dokter
+                        </div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color cat-4"></div>
+                        <div>
+                            <strong>Kategori 4:</strong> Tidak boleh digunakan karena sangat berisiko
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const methods = [
+            {
+                name: 'Pil KB',
+                color: '#ff6b6b',
+                conditions: [
+                    {
+                        title: 'Ibu Menyusui',
+                        category: 3,
+                        description: 'Tidak disarankan 6 bulan pertama menyusui karena dapat mengurangi produksi ASI. Pilih metode lain yang lebih aman untuk ibu menyusui.'
+                    },
+                    {
+                        title: 'Tekanan Darah Tinggi',
+                        category: 3,
+                        description: 'Jika tekanan darah Anda tinggi (>140/90), penggunaan pil KB dapat meningkatkan risiko stroke dan penyakit jantung. Konsultasikan dengan dokter.'
+                    },
+                    {
+                        title: 'Perokok Usia >35 Tahun',
+                        category: 4,
+                        description: 'Sangat berbahaya! Kombinasi merokok dan pil KB meningkatkan risiko serangan jantung dan stroke. Hentikan merokok atau pilih KB lain.'
+                    },
+                    {
+                        title: 'Riwayat Penyakit Jantung/Stroke',
+                        category: 4,
+                        description: 'Tidak boleh digunakan karena dapat memperburuk kondisi dan menyebabkan komplikasi serius.'
+                    }
+                ]
+            },
+            {
+                name: 'Suntik KB',
+                color: '#4ecdc4',
+                conditions: [
+                    {
+                        title: 'Sedang Menyusui',
+                        category: 1,
+                        description: 'Sangat aman untuk ibu menyusui. Tidak mempengaruhi kualitas dan jumlah ASI. Bisa dimulai 6 minggu setelah melahirkan.'
+                    },
+                    {
+                        title: 'Perdarahan Tidak Normal',
+                        category: 3,
+                        description: 'Jika Anda mengalami perdarahan diluar siklus haid yang tidak jelas penyebabnya, sebaiknya periksa dulu sebelum menggunakan suntik KB.'
+                    },
+                    {
+                        title: 'Diabetes dengan Komplikasi',
+                        category: 3,
+                        description: 'Jika diabetes Anda sudah menyebabkan gangguan ginjal, mata, atau saraf, penggunaan suntik KB perlu pengawasan ketat dokter.'
+                    },
+                    {
+                        title: 'Riwayat Kanker Payudara',
+                        category: 4,
+                        description: 'Tidak boleh digunakan karena hormon dalam suntik KB dapat memicu pertumbuhan sel kanker.'
+                    }
+                ]
+            },
+            {
+                name: 'IUD/Spiral',
+                color: '#95e1d3',
+                conditions: [
+                    {
+                        title: 'Setelah Melahirkan',
+                        category: 1,
+                        description: 'Sangat aman dipasang segera atau beberapa minggu setelah melahirkan. Tidak mengganggu proses menyusui.'
+                    },
+                    {
+                        title: 'Infeksi Panggul Aktif',
+                        category: 4,
+                        description: 'Tidak boleh dipasang jika sedang ada infeksi pada rahim atau organ reproduksi. Harus diobati dulu.'
+                    },
+                    {
+                        title: 'Bentuk Rahim Abnormal',
+                        category: 4,
+                        description: 'Jika rahim Anda memiliki kelainan bentuk bawaan atau ada mioma besar, IUD tidak bisa dipasang dengan aman.'
+                    },
+                    {
+                        title: 'Perdarahan Tidak Diketahui Penyebabnya',
+                        category: 3,
+                        description: 'Sebaiknya cari tahu dulu penyebab perdarahan sebelum memasang IUD untuk memastikan tidak ada masalah serius.'
+                    }
+                ]
+            },
+            {
+                name: 'Susuk KB/Implan',
+                color: '#ffd93d',
+                conditions: [
+                    {
+                        title: 'Ibu Menyusui',
+                        category: 1,
+                        description: 'Pilihan yang sangat baik untuk ibu menyusui. Aman dan tidak mempengaruhi kualitas ASI.'
+                    },
+                    {
+                        title: 'Migrain dengan Aura',
+                        category: 2,
+                        description: 'Bisa digunakan dengan hati-hati. Jika sakit kepala semakin parah setelah pemasangan, segera konsultasi dokter.'
+                    },
+                    {
+                        title: 'Penyakit Hati Aktif',
+                        category: 3,
+                        description: 'Jika Anda sedang sakit kuning atau ada gangguan fungsi hati, sebaiknya tunda dulu pemasangan susuk KB.'
+                    },
+                    {
+                        title: 'Kanker Payudara Aktif',
+                        category: 4,
+                        description: 'Tidak boleh digunakan karena hormon dapat mempengaruhi pertumbuhan sel kanker.'
+                    }
+                ]
+            },
+            {
+                name: 'Kondom',
+                color: '#a8e6cf',
+                conditions: [
+                    {
+                        title: 'Semua Kondisi Kesehatan',
+                        category: 1,
+                        description: 'Aman digunakan oleh siapa saja tanpa mempertimbangkan kondisi kesehatan. Juga melindungi dari penyakit menular seksual.'
+                    },
+                    {
+                        title: 'Alergi Lateks',
+                        category: 2,
+                        description: 'Jika alergi karet, gunakan kondom dari bahan polyurethane atau polyisoprene sebagai alternatif.'
+                    }
+                ]
+            },
+            {
+                name: 'Sterilisasi',
+                color: '#ff8b94',
+                conditions: [
+                    {
+                        title: 'Tidak Ingin Anak Lagi',
+                        category: 1,
+                        description: 'Pilihan tepat jika Anda sudah yakin tidak ingin memiliki anak lagi. Bersifat permanen.'
+                    },
+                    {
+                        title: 'Infeksi Panggul',
+                        category: 3,
+                        description: 'Operasi harus ditunda sampai infeksi sembuh untuk menghindari komplikasi.'
+                    },
+                    {
+                        title: 'Penyakit Jantung Berat',
+                        category: 3,
+                        description: 'Risiko operasi perlu dievaluasi dengan cermat. Konsultasi dengan dokter jantung dan dokter kandungan.'
+                    },
+                    {
+                        title: 'Belum Yakin/Masih Muda',
+                        category: 4,
+                        description: 'Tidak disarankan jika masih ragu atau masih berusia muda, karena keputusan ini tidak bisa dibatalkan.'
+                    }
+                ]
+            }
+        ];
+
+        const canvas = document.getElementById('wheelCanvas');
+        const ctx = canvas.getContext('2d');
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        const radius = 175;
+
+        function drawWheel() {
+            const sliceAngle = (2 * Math.PI) / methods.length;
+            
+            methods.forEach((method, index) => {
+                const startAngle = index * sliceAngle - Math.PI / 2;
+                const endAngle = startAngle + sliceAngle;
+                
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = method.color;
+                ctx.fill();
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                
+                const textAngle = startAngle + sliceAngle / 2;
+                const textRadius = radius * 0.7;
+                const textX = centerX + textRadius * Math.cos(textAngle);
+                const textY = centerY + textRadius * Math.sin(textAngle);
+                
+                ctx.save();
+                ctx.translate(textX, textY);
+                ctx.rotate(textAngle + Math.PI / 2);
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 16px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(method.name, 0, 0);
+                ctx.restore();
+            });
+        }
+
+        function getClickedMethod(e) {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const dx = x - centerX;
+            const dy = y - centerY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            
+            if (distance > radius || distance < 50) return null;
+            
+            let angle = Math.atan2(dy, dx) + Math.PI / 2;
+            if (angle < 0) angle += 2 * Math.PI;
+            
+            const sliceAngle = (2 * Math.PI) / methods.length;
+            const index = Math.floor(angle / sliceAngle);
+            
+            return methods[index];
+        }
+
+        function displayMethodInfo(method) {
+            const infoDiv = document.getElementById('methodInfo');
+            
+            let conditionsHTML = method.conditions.map(cond => `
+                <div class="condition-item">
+                    <h3>
+                        ${cond.title}
+                        <span class="category-badge cat-${cond.category}">Kategori ${cond.category}</span>
+                    </h3>
+                    <p>${cond.description}</p>
+                </div>
+            `).join('');
+            
+            infoDiv.innerHTML = `
+                <div class="method-card">
+                    <h2>${method.name}</h2>
+                    ${conditionsHTML}
+                </div>
+            `;
+        }
+
+        canvas.addEventListener('click', (e) => {
+            const method = getClickedMethod(e);
+            if (method) {
+                displayMethodInfo(method);
+            }
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            const method = getClickedMethod(e);
+            canvas.style.cursor = method ? 'pointer' : 'default';
+        });
+
+        drawWheel();
+    </script>
+</body>
+</html>
